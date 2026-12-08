@@ -304,15 +304,57 @@ def build(b):
     ce = GUANGLU.get(b, b)
     seq = int(ce_info()[ce]["seq"])
     (OUT / "卷").mkdir(parents=True, exist_ok=True)
-    f = OUT / "卷" / f"{seq:02d}_{ce}.md"
-    f.write_text("\n".join(L) + "\n", encoding="utf-8")
+    name = f"{seq:02d}_{ce}"
+    for x in (OUT / "卷").glob(f"{name}_*.md"):
+        x.unlink()
+    f = OUT / "卷" / f"{name}.md"
+    write_parts(name, ce, seq, L)
     print(f"{f.name}：{st['pages']} 页，译 {st['done']}、存疑 {st['doubt']}、没译 {st['skip']}"
           + (f"；定稿里没对上译文的词 {st['miss_words']}，十个词以上的页 {st['miss_pages']}" if "miss_words" in st else ""), flush=True)
     return ce, st
 
 
+PART_LIMIT = 700_000  # GitHub 网页 0.7MB 的册能显示、2MB 的显示不了（2026-12-08 看的），超过的按页切成几个文件（Claude 定）
+PARTS = {}  # (册, 标题锚点) → 文件名，extras 时从磁盘上的卷文件读
+
+
+def write_parts(name, ce, seq, L):
+    cuts = [i for i, ln in enumerate(L) if ln.startswith("## ")]
+    if not cuts or len("\n".join(L).encode("utf-8")) <= PART_LIMIT:
+        (OUT / "卷" / f"{name}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        return
+    chunks = [L[a:z] for a, z in zip(cuts, cuts[1:] + [len(L)])]
+    groups, cur, size = [], [], 0
+    for c in chunks:
+        n = len("\n".join(c).encode("utf-8"))
+        if cur and size + n > PART_LIMIT:
+            groups.append(cur)
+            cur, size = [], 0
+        cur.append(c)
+        size += n
+    groups.append(cur)
+    files = [f"{name}.md"] + [f"{name}_{k}.md" for k in range(2, len(groups) + 1)]
+    span = lambda g: f"{g[0][0][3:]} 到 {g[-1][0][3:]}" if len(g) > 1 else g[0][0][3:]
+    nav = (f"本册太大，网页显示不了，按页切成 {len(groups)} 个文件："
+           + "；".join(f"[第 {k} 部分]({fn})（{span(g)}）" for k, (fn, g) in enumerate(zip(files, groups), 1)) + "。")
+    for k, (fn, g) in enumerate(zip(files, groups), 1):
+        top = L[:cuts[0]] if k == 1 else [f"# 第 {seq} 册　{ce}（第 {k} 部分）", ""]
+        body = [ln for c in g for ln in c]
+        (OUT / "卷" / fn).write_text("\n".join(top + [nav, ""] + body + ["", nav]) + "\n", encoding="utf-8")
+
+
+def load_parts():
+    PARTS.clear()
+    for f in (OUT / "卷").glob("*.md"):
+        ce = re.match(r"\d+_(.+?)(?:_\d+)?$", f.stem).group(1)
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("## "):
+                PARTS.setdefault((ce, slug(ln[3:])), f.name)
+
+
 def link(ce, h):
-    return f"卷/{int(ce_info()[ce]['seq']):02d}_{ce}.md#{slug(h)}"
+    s = slug(h)
+    return "卷/" + PARTS.get((ce, s), f"{int(ce_info()[ce]['seq']):02d}_{ce}.md") + "#" + s
 
 
 FANLI = """## 凡例
@@ -360,6 +402,7 @@ FANLI = """## 凡例
 
 
 def extras(stats):
+    load_parts()
     rows = []
     tot = Counter()
     for ce, st in stats:

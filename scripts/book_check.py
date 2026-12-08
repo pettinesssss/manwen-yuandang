@@ -122,9 +122,13 @@ def main():
         if re.search(r"!\[|<img", md):
             hits["有图"].append(name)
         pg = list(pages(md))
+        vol = re.sub(r"_\d+$", "", f.stem)  # 大册切成了几个文件（book_build.write_parts），按整册连着串
+        parts = sorted(f.parent.glob(vol + "*.md"), key=lambda x: int(m.group(1)) if (m := re.search(r"_(\d+)$", x.stem)) else 1)
+        parts = [x for x in parts if re.sub(r"_\d+$", "", x.stem) == vol]
+        allpg = [q for x in parts for q in pages(unicodedata.normalize("NFC", x.read_text(encoding="utf-8")))] if len(parts) > 1 else pg
         own = set()  # 这一册我们自己的转写：转写层、逐词层各自全册连着串（一句话常跨页）
         for k in ("原档转写", "逐词硬译"):
-            trans = [w for _, ly in pg for w in LAT.findall(re.sub(r"<sup>\w</sup>|〔[^〕]*〕", " ", ly.get(k, "")).replace("\\", ""))]
+            trans = [w for _, ly in allpg for w in LAT.findall(re.sub(r"<sup>\w</sup>|〔[^〕]*〕", " ", ly.get(k, "")).replace("\\", ""))]
             own |= {tuple(trans[i:i + 6]) for i in range(len(trans) - 5)}
         for title, ly in pg:
             for lname, txt in ly.items():
