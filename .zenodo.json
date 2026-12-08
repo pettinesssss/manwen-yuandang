@@ -1,0 +1,14 @@
+{
+  "title": "台北版《满文原档》转写与白话直译（AI 辅助初稿）/ Old Manchu Archives (Manwen yuandang): AI-assisted transliteration and Chinese translation",
+  "upload_type": "dataset",
+  "description": "<p>台北故宫藏《满文原档》（1969 年影印本《旧满洲档》）全部 40 册的拉丁转写和白话直译初稿，附乾隆本异文对照、全书时间线，以及做出它的全套脚本和流程说明（AGENTS.md）。</p><p><b>这是 AI 做的初稿，没有会满文的学者审过。</b>转写由自训的识图模型认出，再和乾隆本《满文老档》逐词对照，每个词标可信度（S/A/B/C/U）；直译由 Google Gemini 带查词卡逐页翻译，脚本自动检查。不附原档图片。</p><p>An AI-assisted draft Latin transliteration and plain-Chinese literal translation of all 40 volumes of the Old Manchu Archives (Taipei 1969 facsimile <i>Jiu Manzhou dang</i>), with Qianlong-recension variants, a timeline, and the full pipeline. <b>Not reviewed by a Manchu specialist.</b> Every word carries a confidence grade. Qianlong-recension readings are from the MANROTO transliteration by the Manchu Studies Group.</p><p>Licenses: book (transliteration and translation) CC BY 4.0; code MIT. The OCR model (LoRA on Qwen3.5-9B, Apache 2.0) is at https://huggingface.co/pettine/old-manchu-ocr-r4</p>",
+  "creators": [
+    {"name": "pettinesssss"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["Manchu", "Old Manchu", "Manwen yuandang", "满文原档", "旧满洲档", "Qing history", "transliteration", "machine translation", "OCR", "digital humanities"],
+  "language": "zho",
+  "related_identifiers": [
+    {"identifier": "https://huggingface.co/pettine/old-manchu-ocr-r4", "relation": "isSupplementedBy", "resource_type": "software"}
+  ]
+}
