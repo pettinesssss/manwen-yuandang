@@ -5,6 +5,9 @@
 - 成书：[book/README.md](book/README.md)（40 册，四层对照：定位、原档转写、乾隆本异文、直译）
 - 识图模型：Hugging Face [pettine/old-manchu-ocr-r4](https://huggingface.co/pettine/old-manchu-ocr-r4)（Qwen3.5-9B 上的 LoRA，认老满文手写页，出拉丁转写）
 - 给 AI 用的接手说明：[AGENTS.md](AGENTS.md)（拿这套流程接着做、改去做别的档案）
+- 存档和引用：Zenodo [10.5281/zenodo.24988731](https://doi.org/10.5281/zenodo.24988731)（总是指向最新版；v0.1 这一版是 [10.5281/zenodo.24988732](https://doi.org/10.5281/zenodo.24988732)）
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24988731.svg)](https://doi.org/10.5281/zenodo.24988731)
 
 ## 先说清楚
 
@@ -40,6 +43,10 @@
 - 识图模型的底座是 Qwen3.5-9B（Apache 2.0）。
 - 直译由 Google Gemini 生成；专名考证、复查用过 Gemini 别的型号。脚本由 Claude Code 编写。
 
+## 引用
+
+> pettinesssss. 台北版《满文原档》转写与白话直译（AI 辅助初稿）v0.1. Zenodo, 2026. https://doi.org/10.5281/zenodo.24988732
+
 ## 许可
 
 - 代码：MIT，见 [LICENSE](LICENSE)。
@@ -57,3 +64,4 @@ An AI-assisted Latin transliteration and plain-Chinese literal translation (draf
 - Translation: Google Gemini with per-page dictionary cards, automatically checked.
 - No page images are included. Licenses: code MIT, book CC BY 4.0, model Apache 2.0.
 - `AGENTS.md` explains how an AI coding agent can rerun or adapt the pipeline to other archives.
+- Cite as: pettinesssss, *Old Manchu Archives: AI-assisted transliteration and Chinese translation*, v0.1, Zenodo 2026, https://doi.org/10.5281/zenodo.24988732 (all versions: 10.5281/zenodo.24988731).
