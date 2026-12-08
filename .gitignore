@@ -1,0 +1,46 @@
+00_raw_sources/
+01_data_prep/pages_clean/
+01_data_prep/audit_samples/
+01_data_prep/columns/
+03_ocr_outputs/
+# 广禄本在版权期：认出来的文字、页面截图都不进 git
+01_data_prep/guanglu_ocr/
+01_data_prep/ocr_bench/*
+!01_data_prep/ocr_bench/run_agy.sh
+!01_data_prep/ocr_bench/run_gpt.sh
+!01_data_prep/ocr_bench/agy_prompt.txt
+05_translation/xmh/*
+!05_translation/xmh/prompt_ocr.md
+# 查词卡里是词典原文（在版权期）
+05_translation/cards/
+.venv/
+__pycache__/
+*.pyc
+
+01_data_prep/gold/*
+!01_data_prep/gold/验收步骤.md
+# 检查报告是每次跑出来的
+05_translation/checks/
+# 对齐结果和异文清单带出广禄本原文（在版权期）；乾隆本归一稿不整份转发
+04_diff_and_qa/qianlong_index/
+04_diff_and_qa/diff_reports/*
+04_diff_and_qa/verified_translit/
+!04_diff_and_qa/diff_reports/验收步骤.md
+# 广禄本三层（在版权期），只留认字交代
+05_translation/guanglu3/*
+!05_translation/guanglu3/prompt_ocr.md
+# 训练数据、训练存盘（带广禄本标签，在版权期）
+01_data_prep/datasets/
+02_train/runs/
+# 满译汉考试（题和答案出自广禄本，在版权期）
+05_translation/exam/*
+# 正式翻译：转写出自广禄本、卡里是词典原文（在版权期），译文先只放本机
+05_translation/run/
+# 合成训练页（标签是乾隆本原文）、mic7ch 单词图
+01_data_prep/synth/
+
+# 成书（转写和译文，发布前只放本机，2026-12-08）
+06_release_md/
+# 发布检查例外表：里面的短句和广禄本汉译一字不差（在版权期），只放本机
+05_translation/glossary/book_check_exempt.json
+07_publish/

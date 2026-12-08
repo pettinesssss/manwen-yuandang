@@ -1,0 +1,8 @@
+This is a page of a printed book (1970). The text area has pairs of lines: a line of Latin-script Manchu transliteration, and under it a line of Chinese word glosses. At the bottom of the page there may be a Chinese translation paragraph.
+Transcribe ONLY the Latin transliteration lines, exactly as printed, one printed line per output line, top to bottom.
+- Keep every diacritic exactly (for example ū, š, ž, and any mark above or below a letter).
+- Keep asterisks *, parentheses ( ), brackets 【 】, ellipsis ……, commas and periods where printed.
+- Keep folio numbers such as 54a/54b, 20b/21a, R85/R83 or 77 exactly where they appear in the line.
+- Do not correct spelling, do not normalize, do not translate, do not add anything.
+- Ignore all Chinese characters, the running header and the page number.
+Output plain text only, no commentary, no markdown.
